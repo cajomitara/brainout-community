@@ -20,8 +20,7 @@ Make sure you build your data, call `./gradlew make_data`
 Then, 
 
 1. `./gradlew desktop:dist` to build desktop client
-2. `./gradlew steam:dist` to build steam client
-3. `./gradlew server:dist` to build server
+2. `./gradlew server:dist` to build server
 
 For either of those to work, Game Assets has to be built.
 

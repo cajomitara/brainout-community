@@ -126,19 +126,6 @@ project(":desktop") {
     }
 }
 
-project(":steam") {
-    apply plugin: "java"
-
-
-    dependencies {
-        implementation project(":desktop")
-        implementation project(":client")
-        implementation files('libs/steamworks4j-1.10.0-SNAPSHOT.jar')
-        implementation files('libs/steamworks4j-gdx-1.10.0-SNAPSHOT.jar')
-        implementation files('libs/steamworks4j-lwjgl3-1.10.0-SNAPSHOT.jar')
-    }
-}
-
 project(":server") {
     apply plugin: "java"
 
@@ -292,17 +279,6 @@ idea {
                 programArguments = '--mode free --settings server-free.json --map freeplay-maps.shuffle --offline'
                 module = project(':server')
                 workingDirectory = new File(project.projectDir.toString(), 'bin/server')
-            }
-            steam {
-                type = 'Application'
-                name = 'Steam'
-
-                mainClass = 'com.desertkun.brainout.desktop.SteamLauncher'
-                vmOptions = Os.isFamily(Os.FAMILY_MAC) ? '-XstartOnFirstThread' : ''
-
-                programArguments = ''
-                module = project(':steam')
-                workingDirectory = new File(project.projectDir.toString(), 'bin/client')
             }
             desktop {
                 type = 'Application'

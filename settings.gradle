@@ -1,1 +1,1 @@
-include 'core', 'client', 'onlinelib-steam', 'desktop', 'steam', 'server'
+include 'core', 'client', 'desktop', 'server'
