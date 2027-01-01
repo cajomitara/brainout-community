@@ -1,6 +1,40 @@
-# Brain / Out
+# BrainOut Community
 
-Source code for [Brain / Out](https://brainout.org/), the game.
+Community fork of [Brain / Out](https://github.com/desertkun/brainout).
+Use `dev` for development and `main` for the baseline.
+
+## Local smoke test on Windows
+
+Use JDK 11. Run from the repository root in PowerShell.
+
+```powershell
+.\gradlew.bat make_data
+.\gradlew.bat :server:dist :desktop:dist
+```
+
+Use two separate terminals. Start the server first.
+
+```powershell
+Set-Location .\bin\server
+java -jar brainout-server.jar no 36555,36556,36557 --settings server-settings.json --maps maps-set.json --offline
+```
+
+Start the desktop client from the repository root in the second terminal.
+
+```powershell
+Set-Location .\bin\client
+java -jar brainout-desktop.jar --offline --unsafe --connect brainout://bG9jYWxob3N0OzM2NTU1OzM2NTU2OzM2NTU3
+```
+
+Use trusted packages only. Keep ports 36555/TCP, 36556/UDP and 36557/TCP private.
+The original offline server grants admin rights to every player and can overwrite
+`bin/server/default-profile.json`. Review that file before committing.
+The timed client iteration error in ServerPSGame remains under investigation.
+
+## Continuous integration
+
+GitHub Actions runs Java compilation and Gradle checks separately for the server
+and desktop modules. It does not package assets, launch a match or deploy the game.
 
 ## How To Build From Source
 
@@ -71,27 +105,12 @@ any map, use `BRAINOUT_MAPS` environment variable to point client to `<this repo
 
 `Desktop Local Offline Unsafe` – a client that tries to connect to server on localhost. 
 It uses `--connect brainout://bG9jYWxob3N0OzM2NTU1OzM2NTU2OzM2NTU3` argument
-which is bas64-encoded `localhost;36555;36556;36557`
+which is Base64-encoded `localhost;36555;36556;36557`
 
 You might also see there's `Desktop Local 2 *` configurations, these are copies under different user,
 e.g., you can launch those two in parallel and run two instances of the game on same PC.
 
 `Desktop Alpha` – a client that tries to participate Alpha network.
-
-## Testing
-
-The project has a CI system in place: on every new commit, 
-it builds a new version of client/server and deploys it automatically.
-There are two environments available:
-
-* `main`, which is built on every master commit
-* `test`, which is built on every pull request. A new pull request wipes out the previous one,
-  as it is intended to verify the correctness of the pull request.
-* `dev`, which is build on every `dev_*` branch commit. Contributors with collaboration permissions
-  could push there directly and skip PR requirements to check things quickly.
-
-The clients of those builds are deployed on Dropbox, to get invited there,
-please join the Dev Support telegram channel below and ask for invite link.
 
 ## Community
 

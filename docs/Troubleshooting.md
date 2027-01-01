@@ -17,18 +17,7 @@
 Make sure you have run the create data script successfully.
 Check if all dependencies are installed correctly.
 
-| Platform | Script          |
-|----------|-----------------|
-| Windows  | `make_data.bat` |
-| Linux    | `make_data.sh`  |
-| MacOS    | `make_data.sh`  |
-
-## Python Issues
-You will need to use Python 2 and the Python 2 version of pip.
-
-## `make_data.py` TypeError
-1. Make sure hjson is installed
-```shell
-pip install git+https://github.com/desertkun/hjson-py
-```
-2. Make sure that the desurtkun's fork is used instead of the default package if you have that installed already.
+Run `./gradlew make_data` on Linux or macOS, or `.\gradlew.bat make_data` on Windows.
+The root Gradle script bootstraps Python 3.10 and the project-specific hjson fork.
+If setup fails, inspect the first failing task with `--info --stacktrace` and
+check access to the configured Python archive and Git repositories.
