@@ -78,3 +78,40 @@ bin/ch/brainout.jar
 bin/chserver/brainout-server-ch.jar
 bin/server/brainout-server-o.jar
 /keys/brainout.pem
+
+# Gradle
+.gradle/
+**/build/
+
+# Java IDE build output
+/client/bin/
+//core/bin/
+/desktop/bin/
+/server/bin/
+/steam/bin/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# JVM crash reports
+hs_err_pid*
+replay_pid*
